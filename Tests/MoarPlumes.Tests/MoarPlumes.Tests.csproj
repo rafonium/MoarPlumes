@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <KspUseCore>false</KspUseCore>
+    <KspUseUnityExtras>false</KspUseUnityExtras>
+    <KspUseHarmony>false</KspUseHarmony>
+    <KspDevVerifyOutput>false</KspDevVerifyOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MoarPlumes.Burst\MoarPlumes.Burst.csproj" />
+    <Reference Include="Unity.Burst">
+      <HintPath>$(KspGameDataDir)000_KSPBurst\Plugins\Unity.Burst.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Unity.Burst.Unsafe">
+      <HintPath>$(KspGameDataDir)000_KSPBurst\Plugins\Unity.Burst.Unsafe.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>$(KspGameDataDir)000_KSPBurst\Plugins\Unity.Mathematics.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(KspManagedDir)UnityEngine.CoreModule.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

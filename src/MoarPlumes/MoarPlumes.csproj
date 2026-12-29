@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Waterfall v0.11.0.0 targets net48; targeting net48 avoids MSB3274 and stays 100% compatible with KSP 1.12.5 Mono -->
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>MoarPlumes</AssemblyName>
+    <RootNamespace>MoarPlumes</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+
+    <KspUseCore>true</KspUseCore>
+    <KspUseUnityExtras>false</KspUseUnityExtras>
+    <KspUseHarmony>true</KspUseHarmony>
+    <KspUseKspBurst>false</KspUseKspBurst>
+    <KspUsePublicizer>false</KspUsePublicizer>
+    <KspDevVerifyOutput>true</KspDevVerifyOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MoarPlumes.Burst\MoarPlumes.Burst.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(KspManagedDir)UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waterfall">
+      <HintPath>$(KspGameDataDir)Waterfall\Plugins\Waterfall.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Burst">
+      <HintPath>$(KspGameDataDir)000_KSPBurst\Plugins\Unity.Burst.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Collections">
+      <HintPath>$(KspGameDataDir)000_KSPBurst\Plugins\Unity.Collections.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Mathematics">
+      <HintPath>$(KspGameDataDir)000_KSPBurst\Plugins\Unity.Mathematics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
