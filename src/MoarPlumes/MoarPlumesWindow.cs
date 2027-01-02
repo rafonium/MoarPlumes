@@ -17,6 +17,12 @@ namespace MoarPlumes
         private readonly PlumeBatchManager _manager;
 
         private Rect _windowRect;
+        private GUISkin _matteSkin;
+        private Texture2D _texPopupBg;
+        private Texture2D _texWellBg;
+        private Texture2D _texSurface1;
+        private Texture2D _texSurface2;
+        private Texture2D _texAccentFill;
         private GUIStyle _headerStyle;
         private GUIStyle _monoStyle;
         private GUIStyle _badgeGreenStyle;
@@ -49,12 +55,16 @@ namespace MoarPlumes
                 return;
 
             EnsureStyles();
+            GUISkin prevSkin = GUI.skin;
+            GUI.skin = _matteSkin;
             _windowRect = GUILayout.Window(
                 WindowId,
                 _windowRect,
                 DrawWindow,
                 "MoarPlumes v0.1 — Burst AVX2 Waterfall",
+                _matteSkin.window,
                 GUILayout.Width(332f));
+            GUI.skin = prevSkin;
 
             float clampedX = Mathf.Clamp(_windowRect.x, 0f, Mathf.Max(0f, Screen.width - _windowRect.width));
             float clampedY = Mathf.Clamp(_windowRect.y, 0f, Mathf.Max(0f, Screen.height - 60f));
@@ -175,35 +185,79 @@ namespace MoarPlumes
             return false;
         }
 
+        private static Texture2D MakeSolidTex(Color c)
+        {
+            var t = new Texture2D(1, 1, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+            t.SetPixel(0, 0, c);
+            t.Apply();
+            return t;
+        }
+
         private void EnsureStyles()
         {
             if (_stylesReady)
                 return;
 
             _stylesReady = true;
-            _headerStyle = new GUIStyle(GUI.skin.label)
+            _texPopupBg = MakeSolidTex(new Color(0.055f, 0.071f, 0.094f, 0.97f));
+            _texWellBg = MakeSolidTex(new Color(0.020f, 0.027f, 0.039f, 1.00f));
+            _texSurface1 = MakeSolidTex(new Color(0.075f, 0.094f, 0.133f, 1.00f));
+            _texSurface2 = MakeSolidTex(new Color(0.110f, 0.141f, 0.196f, 1.00f));
+            _texAccentFill = MakeSolidTex(new Color(0.088f, 0.215f, 0.295f, 1.00f));
+
+            Color fg = new Color(0.957f, 0.969f, 0.980f, 1f);
+            Color fg2 = new Color(0.780f, 0.820f, 0.875f, 1f);
+
+            _matteSkin = UnityEngine.Object.Instantiate(GUI.skin);
+            _matteSkin.hideFlags = HideFlags.HideAndDontSave;
+
+            _matteSkin.window = new GUIStyle(GUI.skin.window) { border = new RectOffset(0, 0, 0, 0) };
+            _matteSkin.window.normal.background = _texPopupBg;
+            _matteSkin.window.onNormal.background = _texPopupBg;
+            _matteSkin.window.normal.textColor = fg;
+            _matteSkin.window.onNormal.textColor = fg;
+
+            _matteSkin.box = new GUIStyle(GUI.skin.box) { border = new RectOffset(0, 0, 0, 0) };
+            _matteSkin.box.normal.background = _texWellBg;
+            _matteSkin.box.normal.textColor = fg2;
+
+            _matteSkin.button = new GUIStyle(GUI.skin.button) { border = new RectOffset(0, 0, 0, 0) };
+            _matteSkin.button.normal.background = _texSurface1;
+            _matteSkin.button.hover.background = _texSurface2;
+            _matteSkin.button.active.background = _texAccentFill;
+            _matteSkin.button.onNormal.background = _texAccentFill;
+            _matteSkin.button.onHover.background = _texAccentFill;
+            _matteSkin.button.normal.textColor = fg2;
+            _matteSkin.button.hover.textColor = fg;
+            _matteSkin.button.active.textColor = fg;
+
+            _matteSkin.label = new GUIStyle(GUI.skin.label);
+            _matteSkin.label.normal.textColor = fg2;
+
+            _headerStyle = new GUIStyle(_matteSkin.label)
             {
                 fontStyle = FontStyle.Bold,
                 fontSize = 12
             };
-            _monoStyle = new GUIStyle(GUI.skin.label)
+            _headerStyle.normal.textColor = fg;
+            _monoStyle = new GUIStyle(_matteSkin.label)
             {
                 fontSize = 11,
                 wordWrap = false
             };
-            _badgeGreenStyle = new GUIStyle(GUI.skin.label)
+            _badgeGreenStyle = new GUIStyle(_matteSkin.label)
             {
                 fontStyle = FontStyle.Bold,
                 fontSize = 11
             };
-            _badgeGreenStyle.normal.textColor = new Color(0.45f, 0.95f, 0.55f);
+            _badgeGreenStyle.normal.textColor = new Color(0.133f, 0.773f, 0.369f);
 
-            _badgeAmberStyle = new GUIStyle(GUI.skin.label)
+            _badgeAmberStyle = new GUIStyle(_matteSkin.label)
             {
                 fontStyle = FontStyle.Bold,
                 fontSize = 11
             };
-            _badgeAmberStyle.normal.textColor = new Color(1.0f, 0.78f, 0.30f);
+            _badgeAmberStyle.normal.textColor = new Color(0.961f, 0.620f, 0.043f);
         }
     }
 }
